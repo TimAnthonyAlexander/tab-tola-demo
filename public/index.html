@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tab</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Tab</h1>
+    <select id="group-picker" aria-label="Group"></select>
+  </header>
+
+  <main>
+    <section id="new-group">
+      <h2>New group</h2>
+      <form id="group-form">
+        <input name="name" placeholder="Flat, trip, team..." required>
+        <input name="members" placeholder="Names, separated by commas" required>
+        <button>Create group</button>
+      </form>
+    </section>
+
+    <section id="group" hidden>
+      <h2 id="group-name"></h2>
+
+      <form id="expense-form">
+        <input name="description" placeholder="What was it?" required>
+        <input name="amount" placeholder="Amount" inputmode="decimal" required>
+        <label>Paid by <select name="paidBy"></select></label>
+        <fieldset id="split-between"><legend>Split between</legend></fieldset>
+        <button>Add expense</button>
+      </form>
+
+      <h3>Expenses</h3>
+      <ul id="expenses"></ul>
+
+      <h3>Balances</h3>
+      <ul id="balances"></ul>
+
+      <h3>To settle up</h3>
+      <ul id="payments"></ul>
+    </section>
+
+    <p id="error" role="alert"></p>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
