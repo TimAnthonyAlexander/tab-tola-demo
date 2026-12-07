@@ -9,3 +9,11 @@ test('splits an amount equally', () => {
     { person: 'Cleo', cents: 300 },
   ])
 })
+
+test('distributes remainder across first people', () => {
+  assert.deepEqual(splitEqually(1000, ['Ana', 'Ben', 'Cleo']), [
+    { person: 'Ana', cents: 334 },
+    { person: 'Ben', cents: 333 },
+    { person: 'Cleo', cents: 333 },
+  ])
+})
